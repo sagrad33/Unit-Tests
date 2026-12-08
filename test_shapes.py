@@ -35,12 +35,6 @@ class TestGeometricShapes(unittest.TestCase):
     def test_triangle_perimeter(self):
         self.assertEqual(triangle.perimeter(3, 4, 5), 12)
 
-import unittest
-import circle
-import rectangle
-import square
-import triangle
-
 
 class NegativeAndInvalidTests(unittest.TestCase):
 
