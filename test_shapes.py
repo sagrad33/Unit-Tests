@@ -35,5 +35,42 @@ class TestGeometricShapes(unittest.TestCase):
     def test_triangle_perimeter(self):
         self.assertEqual(triangle.perimeter(3, 4, 5), 12)
 
+import unittest
+import circle
+import rectangle
+import square
+import triangle
+
+
+class NegativeAndInvalidTests(unittest.TestCase):
+
+    def test_negative_radius(self):
+        with self.assertRaises(ValueError):
+            circle.area(-5)
+
+    def test_negative_rectangle_side(self):
+        with self.assertRaises(ValueError):
+            rectangle.area(-4, 6)
+
+    def test_zero_square_side(self):
+        with self.assertRaises(ValueError):
+            square.perimeter(0)
+
+    def test_impossible_triangle(self):
+        with self.assertRaises(ValueError):
+            triangle.perimeter(1, 2, 10)
+
+    def test_string_input_circle(self):
+        with self.assertRaises(TypeError):
+            circle.perimeter("abc")
+
+    def test_string_input_rectangle(self):
+        with self.assertRaises(TypeError):
+            rectangle.area("4", 5)
+
+    def test_none_input_square(self):
+        with self.assertRaises(TypeError):
+            square.area(None)
+
 if __name__ == '__main__':
     unittest.main()
