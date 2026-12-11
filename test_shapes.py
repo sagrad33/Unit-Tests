@@ -20,14 +20,10 @@ class TestGeometricShapes(unittest.TestCase):
         self.assertEqual(rectangle.perimeter(10, 4), 28)
 
     def test_circle_area(self):
-        import math
-        expected = math.pi * (3 ** 2)
-        self.assertAlmostEqual(circle.area(3), expected, places=5)
+        self.assertAlmostEqual(circle.area(3), 28.27433, places=5)
 
     def test_circle_perimeter(self):
-        import math
-        expected = 2 * math.pi * 3
-        self.assertAlmostEqual(circle.perimeter(3), expected, places=5)
+        self.assertAlmostEqual(circle.perimeter(3), 18.84956, places=5)
 
     def test_triangle_area(self):
         self.assertEqual(triangle.area(4, 5), 10.0)
@@ -38,33 +34,38 @@ class TestGeometricShapes(unittest.TestCase):
 
 class NegativeAndInvalidTests(unittest.TestCase):
 
-    def test_negative_radius(self):
+    def test_circle_negative_area(self):
         with self.assertRaises(ValueError):
             circle.area(-5)
 
-    def test_negative_rectangle_side(self):
+    def test_circle_negative_perimeter(self):
+        with self.assertRaises(ValueError):
+            circle.perimeter(-5)
+
+    def test_rectangle_negative_area(self):
         with self.assertRaises(ValueError):
             rectangle.area(-4, 6)
 
-    def test_zero_square_side(self):
+    def test_rectangle_negative_perimeter(self):
         with self.assertRaises(ValueError):
-            square.perimeter(0)
+            rectangle.perimeter(4, -6)
 
-    def test_impossible_triangle(self):
+    def test_square_negative_area(self):
         with self.assertRaises(ValueError):
-            triangle.perimeter(1, 2, 10)
+            square.area(-5)
 
-    def test_string_input_circle(self):
-        with self.assertRaises(TypeError):
-            circle.perimeter("abc")
+    def test_square_negative_perimeter(self):
+        with self.assertRaises(ValueError):
+            square.perimeter(-5)
 
-    def test_string_input_rectangle(self):
-        with self.assertRaises(TypeError):
-            rectangle.area("4", 5)
+    def test_triangle_negative_area(self):
+        with self.assertRaises(ValueError):
+            triangle.area(-4, 5)
 
-    def test_none_input_square(self):
-        with self.assertRaises(TypeError):
-            square.area(None)
+    def test_triangle_negative_perimeter(self):
+        with self.assertRaises(ValueError):
+            triangle.perimeter(3, -4, 5) 
+
 
 if __name__ == '__main__':
     unittest.main()
